@@ -1,0 +1,72 @@
+{% macro table(items) %}
+{% if items %}
+{% set keys = items[0].keys() | list %}
+| {{ keys | map("label") | join(" | ") }} |
+|{% for k in keys %} --- |{% endfor %}
+
+{% for row in items %}
+| {% for k in keys %}{{ row[k] | cell }}{{ " | " if not loop.last else " |" }}{% endfor %}
+
+{% endfor %}
+{% endif %}
+{% endmacro %}
+# {{ report.title }}
+
+| Field | Value |
+| --- | --- |
+| Framework | {{ report.framework | cell }} |
+| System | {{ report.system.name | cell }} |
+| Version | {{ report.system.version | cell }} |
+| Provider | {{ report.system.provider | cell }} |
+| Intended purpose | {{ report.system.intended_purpose | cell }} |
+{% if report.system.deployment_context %}
+| Deployment context | {{ report.system.deployment_context | cell }} |
+{% endif %}
+{% if report.system.identifier %}
+| Identifier | {{ report.system.identifier | cell }} |
+{% endif %}
+{% if report.system.contact %}
+| Contact | {{ report.system.contact | cell }} |
+{% endif %}
+| Reporting period | {{ report.period.start | fmt }} to {{ report.period.end | fmt }} |
+| Generated | {{ report.generated_at }} by {{ report.generator }} |
+| Overall status | **{{ "ALARM" if report.overall_status == "alarm" else "NO ALARM" }}** |
+
+{% block intro %}{% endblock %}
+{% for section in report.sections %}
+## {{ loop.index }}. {{ section.title }}
+
+{% if section.reference %}
+*Reference: {{ section.reference }}*
+
+{% endif %}
+{% if section.body %}
+{{ section.body }}
+
+{% endif %}
+{{ table(section["items"]) }}
+{% endfor %}
+## Monitor details
+
+{% for m in report.monitors %}
+### {{ m.name }}
+
+- Hypothesis: {{ m.hypothesis }}
+- Method: {{ m.method }}
+- Guarantee: {{ m.guarantee }}
+- Observations: {{ m.n }}
+- Alarm: {{ m.alarm | fmt }}
+
+{{ table(m.details) }}
+{% endfor %}
+{% if report.audit %}
+## Audit trail
+
+The audit trail contains {{ report.audit.entries | length }} entries. Hash chain
+verification: **{{ "passed" if report.audit.verified else "FAILED" }}**. Head hash:
+`{{ report.audit.head }}`.
+
+{% endif %}
+---
+
+{{ report.disclaimer }}
