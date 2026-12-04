@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "anywatch: anytime-valid post-market monitoring for deployed AI systems"
+type: software
+authors:
+  - family-names: Imanov
+    given-names: Yunus
+    email: yunus.imanov.fz@student.aztu.edu.az
+    affiliation: >-
+      Department of Engineering Mathematics and Artificial Intelligence,
+      Azerbaijan Technical University, Baku, Azerbaijan
+version: 0.1.0
+date-released: 2026-12-04
+license: MPL-2.0
+repository-code: "https://github.com/yunusimanov/anywatch"
+url: "https://yunusimanov.github.io/anywatch"
+abstract: >-
+  anywatch is a Python library for statistical post-market monitoring of
+  deployed AI systems. It provides anytime-valid sequential tests based on
+  e-values, time-uniform confidence sequences, subgroup performance
+  monitoring with multiplicity control, data drift and performance
+  degradation detectors, and audit reports structured along Article 72 of
+  the EU AI Act and the FDA guidance on Predetermined Change Control Plans.
+keywords:
+  - post-market surveillance
+  - AI governance
+  - EU AI Act
+  - e-values
+  - confidence sequences
+  - sequential testing
+  - drift detection
+  - model monitoring
