@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/yunusimanov/anywatch/actions/workflows/ci.yml/badge.svg)](https://github.com/yunusimanov/anywatch/actions/workflows/ci.yml)
 [![Docs](https://github.com/yunusimanov/anywatch/actions/workflows/docs.yml/badge.svg)](https://yunusimanov.github.io/anywatch)
-[![PyPI](https://img.shields.io/pypi/v/anywatch.svg)](https://pypi.org/project/anywatch/)
-[![Python](https://img.shields.io/pypi/pyversions/anywatch.svg)](https://pypi.org/project/anywatch/)
+[![PyPI](https://img.shields.io/pypi/v/anywatch?label=PyPI&color=blue)](https://pypi.org/project/anywatch/)
+[![Python](https://img.shields.io/pypi/pyversions/anywatch?label=Python)](https://pypi.org/project/anywatch/)
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-blue.svg)](LICENSE)
 
 **Anytime-valid post-market monitoring for deployed AI systems.**
